@@ -37,7 +37,7 @@ for (let i = 1; i &lt;= 5; i++) {
 const $=id=>document.getElementById(id);$('y').textContent=new Date().getFullYear();
 function copyText(t){navigator.clipboard&&navigator.clipboard.writeText(t)}
 // Code runner
-function runCode(){const out=[];const log=(...a)=>out.push(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' '));try{new Function('console',{log,error:log,warn:log})({log,error:log,warn:log});new Function('console',$('code').value)({log,error:log,warn:log})}catch(e){out.push('⚠️ '+e.message)}$('codeOut').textContent=out.join('\n')||'(tidak ada output)'}
+function runCode(){const out=[];const log=(...a)=>out.push(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' '));try{new Function('console',$('code').value)({log,error:log,warn:log})}catch(e){out.push('⚠️ '+e.message)}$('codeOut').textContent=out.join('\n')||'(tidak ada output)'}
 // Typing test
 const sentences=["Teknologi terbaik adalah yang membuat belajar jadi menyenangkan.","Kode yang bersih adalah hadiah untuk diri kita di masa depan.","Belajar informatika melatih cara berpikir yang runtut dan kreatif.","Internet menghubungkan Batu City dengan seluruh dunia.","Latihan mengetik setiap hari membuat jari semakin lincah."];let target='',t0=null;
 function newTyping(){target=sentences[Math.floor(Math.random()*sentences.length)];$('typeTarget').textContent=target;$('typeInput').value='';t0=null;$('typeOut').textContent='WPM & akurasi akan tampil di sini.'}
