@@ -1,0 +1,65 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Playground — Toha Mustofa</title><meta name="description" content="Playground interaktif Toha Mustofa: code runner, tes mengetik, pomodoro, generator password, palet warna, dan kanvas gambar."><link rel="icon" href="https://github.com/tohamustofa.png"><style>
+*{margin:0;box-sizing:border-box}body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:#050816;color:#e8ecff;min-height:100vh;background-image:radial-gradient(900px 500px at 15% 0%,#123a8f66,transparent),radial-gradient(800px 500px at 85% 10%,#7c1d9e55,transparent),radial-gradient(700px 600px at 50% 110%,#006d7755,transparent)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;backdrop-filter:blur(14px);background:#05081688;position:sticky;top:0;z-index:9}nav b{letter-spacing:.18em}nav a{color:#cdd6ff;text-decoration:none;font-size:14px}nav a:hover{color:#fff}
+main{max-width:1120px;margin:auto;padding:56px 24px 80px}.eyebrow{color:#57f7d2;letter-spacing:.32em;font-size:12px;font-weight:700}h1{font-size:clamp(42px,7vw,76px);line-height:1;margin:14px 0}h1 span{background:linear-gradient(90deg,#57f7d2,#5aa7ff,#c77dff);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:#b9c2e8;font-size:18px;line-height:1.7;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:44px}.card{background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #ffffff1f;border-radius:24px;padding:24px;backdrop-filter:blur(12px)}.card:hover{border-color:#57f7d266}.card h2{font-size:21px;margin-bottom:6px}.card p{color:#aeb9e4;font-size:14px;line-height:1.6;margin-bottom:14px}
+textarea,input,select{width:100%;background:#0a0f2a;border:1px solid #ffffff2a;border-radius:12px;color:#e8ecff;padding:12px;font:14px ui-monospace,Consolas,monospace}textarea{min-height:120px;resize:vertical}.out{background:#02040f;border:1px solid #ffffff1a;border-radius:12px;padding:12px;min-height:64px;font:13px ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;margin-top:12px;color:#8ffbe2}
+.btn{margin-top:12px;margin-right:8px;padding:11px 20px;border:0;border-radius:999px;background:linear-gradient(90deg,#00c2a8,#3b82f6);color:#fff;font-weight:700;cursor:pointer}.btn.ghost{background:transparent;border:1px solid #ffffff33}.btn:active{transform:scale(.97)}
+.big{font-size:56px;font-weight:800;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}.center{text-align:center}.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.sw{height:74px;border-radius:14px;cursor:pointer;display:flex;align-items:flex-end;padding:7px;font:11px ui-monospace,monospace;color:#000a;font-weight:700}
+#draw{width:100%;height:210px;background:#fff;border-radius:14px;touch-action:none;cursor:crosshair}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.hint{font-size:12px;color:#8b96c4;margin-top:10px}footer{text-align:center;color:#8b96c4;padding:0 24px 50px}footer a{color:#8ffbe2}
+</style></head><body>
+<nav><b>TOHA<span style="color:#57f7d2">.</span>DEV</b><a href="/">← Kembali ke Beranda</a></nav>
+<main><div class="eyebrow">PLAYGROUND</div><h1>Ruang <span>bermain &amp; bereksperimen</span> 🧪</h1><p class="lead">Kumpulan mini-tools interaktif yang berjalan 100% di browser kamu — tanpa server, tanpa data yang dikirim ke mana pun. Silakan coba semuanya!</p>
+<div class="grid">
+
+<div class="card"><h2>💻 Code Playground</h2><p>Tulis JavaScript, tekan Run, lihat hasilnya. <code>console.log()</code> tampil di kotak output.</p><textarea id="code">// Coba ubah &amp; jalankan!
+const nama = "Toha Mustofa";
+for (let i = 1; i &lt;= 5; i++) {
+  console.log(i, "Halo dari", nama);
+}</textarea><button class="btn" onclick="runCode()">▶ Run</button><button class="btn ghost" onclick="document.getElementById('codeOut').textContent=''">Bersihkan</button><div class="out" id="codeOut">Output akan muncul di sini…</div></div>
+
+<div class="card"><h2>⌨️ Tes Mengetik</h2><p>Ketik kalimat di bawah secepat &amp; seakurat mungkin. Timer mulai saat kamu mengetik.</p><p id="typeTarget" style="color:#fff;font-size:16px"></p><input id="typeInput" placeholder="Mulai mengetik di sini…" autocomplete="off"><div class="out" id="typeOut">WPM &amp; akurasi akan tampil di sini.</div><button class="btn ghost" onclick="newTyping()">🔀 Kalimat Baru</button></div>
+
+<div class="card center"><h2>🍅 Pomodoro Timer</h2><p>Fokus 25 menit, istirahat 5 menit. Ulangi.</p><div class="big" id="pomo">25:00</div><div id="pomoLabel" class="hint">Siap fokus?</div><button class="btn" onclick="pomoToggle()" id="pomoBtn">▶ Mulai</button><button class="btn ghost" onclick="pomoReset()">↺ Reset</button><button class="btn ghost" onclick="pomoMode()">⇄ Mode</button></div>
+
+<div class="card"><h2>🔐 Generator Password</h2><p>Password acak kuat, dibuat lokal dengan Web Crypto.</p><div class="row"><input type="range" id="pwLen" min="8" max="40" value="16" oninput="pwLabel.textContent=this.value"><b id="pwLabel">16</b></div><div class="out" id="pwOut">Klik Generate…</div><button class="btn" onclick="genPw()">🎲 Generate</button><button class="btn ghost" onclick="copyText(pwOut.textContent)">📋 Salin</button></div>
+
+<div class="card"><h2>🎨 Palet Warna</h2><p>Palet acak yang harmonis. Klik warna untuk menyalin kode HEX-nya.</p><div class="swatches" id="swatches"></div><button class="btn" onclick="genPalette()">🎲 Palet Baru</button><div class="hint" id="palHint">Klik swatch untuk menyalin.</div></div>
+
+<div class="card"><h2>🖌️ Kanvas Gambar</h2><p>Coret-coret bebas dengan mouse atau sentuhan.</p><canvas id="draw" width="640" height="420"></canvas><div class="row" style="margin-top:12px"><input type="color" id="penColor" value="#2563eb" style="height:44px;padding:4px"><input type="range" id="penSize" min="1" max="24" value="5"></div><button class="btn ghost" onclick="clearDraw()">🧹 Bersihkan</button><button class="btn" onclick="saveDraw()">⬇ Simpan PNG</button></div>
+
+<div class="card"><h2>🌐 Info Browser</h2><p>Apa yang browser kamu ungkapkan ke situs web.</p><div class="out" id="browserInfo"></div></div>
+
+<div class="card"><h2>🔢 Konverter Basis</h2><p>Desimal ⇄ biner ⇄ heksadesimal, real-time.</p><label class="hint">Desimal</label><input id="dec" type="number" value="42" oninput="conv('dec')"><label class="hint">Biner</label><input id="bin" value="101010" oninput="conv('bin')"><label class="hint">Heksadesimal</label><input id="hex" value="2A" oninput="conv('hex')"></div>
+
+</div></main><footer>© <span id="y"></span> Toha Mustofa · <a href="/">toha.runs-on.dev</a> · Semua tools berjalan lokal di browser</footer>
+<script>
+const $=id=>document.getElementById(id);$('y').textContent=new Date().getFullYear();
+function copyText(t){navigator.clipboard&&navigator.clipboard.writeText(t)}
+// Code runner
+function runCode(){const out=[];const log=(...a)=>out.push(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' '));try{new Function('console',{log,error:log,warn:log})({log,error:log,warn:log});new Function('console',$('code').value)({log,error:log,warn:log})}catch(e){out.push('⚠️ '+e.message)}$('codeOut').textContent=out.join('\n')||'(tidak ada output)'}
+// Typing test
+const sentences=["Teknologi terbaik adalah yang membuat belajar jadi menyenangkan.","Kode yang bersih adalah hadiah untuk diri kita di masa depan.","Belajar informatika melatih cara berpikir yang runtut dan kreatif.","Internet menghubungkan Batu City dengan seluruh dunia.","Latihan mengetik setiap hari membuat jari semakin lincah."];let target='',t0=null;
+function newTyping(){target=sentences[Math.floor(Math.random()*sentences.length)];$('typeTarget').textContent=target;$('typeInput').value='';t0=null;$('typeOut').textContent='WPM & akurasi akan tampil di sini.'}
+$('typeInput').addEventListener('input',e=>{if(!t0)t0=Date.now();const v=e.target.value;let ok=0;for(let i=0;i<v.length;i++)if(v[i]===target[i])ok++;const mins=(Date.now()-t0)/60000;const wpm=mins>0?Math.round((ok/5)/mins):0;const acc=v.length?Math.round(ok/v.length*100):100;$('typeOut').textContent='Kecepatan: '+wpm+' WPM · Akurasi: '+acc+'% · '+ok+'/'+target.length+' karakter benar'+(v===target?' 🎉 Selesai!':'')});newTyping();
+// Pomodoro
+let pomoSec=25*60,pomoTimer=null,pomoFocus=true;const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function pomoShow(){$('pomo').textContent=fmt(pomoSec);$('pomoLabel').textContent=pomoFocus?'🎯 Mode Fokus':'☕ Mode Istirahat'}
+function pomoToggle(){if(pomoTimer){clearInterval(pomoTimer);pomoTimer=null;$('pomoBtn').textContent='▶ Lanjut'}else{pomoTimer=setInterval(()=>{pomoSec--;if(pomoSec<0){pomoMode();try{new AudioContext().createOscillator().start()}catch(e){}}pomoShow()},1000);$('pomoBtn').textContent='⏸ Jeda'}}
+function pomoReset(){clearInterval(pomoTimer);pomoTimer=null;pomoFocus=true;pomoSec=25*60;$('pomoBtn').textContent='▶ Mulai';pomoShow()}
+function pomoMode(){pomoFocus=!pomoFocus;pomoSec=pomoFocus?25*60:5*60;pomoShow()}pomoShow();
+// Password
+function genPw(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*';const n=+$('pwLen').value;const buf=new Uint32Array(n);crypto.getRandomValues(buf);$('pwOut').textContent=[...buf].map(x=>chars[x%chars.length]).join('')}genPw();
+// Palette
+function genPalette(){const h=Math.floor(Math.random()*360);const box=$('swatches');box.innerHTML='';[0,40,80,160,220].forEach((off,i)=>{const d=document.createElement('div');d.className='sw';const c='hsl('+((h+off)%360)+' 80% '+(45+i*8)+'%)';d.style.background=c;const tmp=document.createElement('canvas').getContext('2d');tmp.fillStyle=c;const hex=tmp.fillStyle;d.textContent=hex;d.title='Klik untuk menyalin '+hex;d.onclick=()=>{copyText(hex);$('palHint').textContent='✅ Tersalin: '+hex};box.appendChild(d)})}genPalette();
+// Drawing
+const cv=$('draw'),ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.lineCap='round';let drawing=false,last=null;
+function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.strokeStyle=$('penColor').value;ctx.lineWidth=+$('penSize').value;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});cv.addEventListener('pointerup',()=>drawing=false);
+function clearDraw(){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height)}
+function saveDraw(){const a=document.createElement('a');a.download='playground-drawing.png';a.href=cv.toDataURL();a.click()}
+// Browser info
+$('browserInfo').textContent=['Layar: '+screen.width+'×'+screen.height+' ('+devicePixelRatio+'x)','Jendela: '+innerWidth+'×'+innerHeight,'Bahasa: '+navigator.language,'Zona waktu: '+Intl.DateTimeFormat().resolvedOptions().timeZone,'Online: '+(navigator.onLine?'ya':'tidak'),'CPU cores: '+(navigator.hardwareConcurrency||'?'),'User agent: '+navigator.userAgent].join('\n');
+// Base converter
+function conv(from){let n;if(from==='dec')n=parseInt($('dec').value,10);if(from==='bin')n=parseInt($('bin').value,2);if(from==='hex')n=parseInt($('hex').value,16);if(isNaN(n))return;if(from!=='dec')$('dec').value=n;if(from!=='bin')$('bin').value=n.toString(2);if(from!=='hex')$('hex').value=n.toString(16).toUpperCase()}
+</script></body></html>
